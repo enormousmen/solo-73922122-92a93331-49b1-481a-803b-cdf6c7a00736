@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DHCP 双机同步演练</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <h1>DHCP 双机同步演练</h1>
+  <div class="hud">
+    <span class="chip">虚拟时钟 <b id="clock">t=0</b></span>
+    <span class="chip">租约时长 <b id="lifetime">60s</b></span>
+    <span class="chip" id="link-chip">同步 <b id="link-state">连通</b></span>
+  </div>
+</header>
+
+<section class="toolbar">
+  <form id="request-form" class="row">
+    <label>申请地址
+      <select id="req-server">
+        {% for s in servers %}<option value="{{ s }}">{{ s }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>机器名
+      <input id="req-client" placeholder="例如 pc-01" required>
+    </label>
+    <button type="submit" class="primary">申请地址</button>
+  </form>
+
+  <form id="renew-form" class="row">
+    <label>续租
+      <select id="renew-server">
+        {% for s in servers %}<option value="{{ s }}">{{ s }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>租约号
+      <input id="renew-id" placeholder="例如 L0001" required>
+    </label>
+    <button type="submit">续租</button>
+  </form>
+
+  <div class="row">
+    <label>推进时钟
+      <input id="advance-seconds" type="number" min="1" value="30" style="width:90px">
+      <span>秒</span>
+    </label>
+    <button id="btn-advance">推进时钟</button>
+    <button id="btn-link">断开同步</button>
+    <button id="btn-reset" class="danger">重置演练</button>
+  </div>
+</section>
+
+<div id="banner" class="banner hidden"></div>
+
+<main class="cards">
+  {% for s in servers %}
+  <section class="card" data-server="{{ s }}">
+    <h2>{{ s }}
+      <span class="sub">可发 <b class="free-count">0</b> 个 · 有效租约 <b class="active-count">0</b> 份 · 代际 <b class="epoch">0</b></span>
+    </h2>
+    <h3>可发地址</h3>
+    <div class="ips free-ips"></div>
+    <h3>租约记录（含已过期，续租过期号会被拒绝）</h3>
+    <table>
+      <thead><tr>
+        <th>租约号</th><th>地址</th><th>机器</th><th>发放服务</th>
+        <th>签发/到期</th><th>剩余</th><th>状态</th><th>操作</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+  {% endfor %}
+</main>
+
+<section class="logs">
+  <h2>事件日志（拒绝原因同样记录于此）</h2>
+  <ul id="log-list"></ul>
+</section>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
