@@ -7,19 +7,19 @@ dhcp-A 可发： ['10.0.0.1', '10.0.0.2', '10.0.0.3', '10.0.0.4']
 dhcp-B 可发： ['10.0.0.5', '10.0.0.6', '10.0.0.7', '10.0.0.8']
 
 >>> dhcp-A 为 a-pc-0 申请地址  [POST /api/lease/request] {'server': 'dhcp-A', 'client': 'a-pc-0'}
-    HTTP 200 -> {'lease': {'client': 'a-pc-0', 'expires_at': 60, 'home_server': 'dhcp-A', 'ip': '10.0.0.1', 'issued_at': 0, 'lease_id': 'L0001', 'server': 'dhcp-A', 'status': 'active', 'ttl': 60, 'version': 1}, 'ok': True}
+    HTTP 200 -> {'lease': {'client': 'a-pc-0', 'expires_at': 60, 'home_server': 'dhcp-A', 'ip': '10.0.0.1', 'issued_at': 0, 'lease_id': 'L0001', 'released': False, 'server': 'dhcp-A', 'status': 'active', 'ttl': 60, 'version': 1}, 'ok': True}
 
 >>> dhcp-A 为 a-pc-1 申请地址  [POST /api/lease/request] {'server': 'dhcp-A', 'client': 'a-pc-1'}
-    HTTP 200 -> {'lease': {'client': 'a-pc-1', 'expires_at': 60, 'home_server': 'dhcp-A', 'ip': '10.0.0.2', 'issued_at': 0, 'lease_id': 'L0002', 'server': 'dhcp-A', 'status': 'active', 'ttl': 60, 'version': 1}, 'ok': True}
+    HTTP 200 -> {'lease': {'client': 'a-pc-1', 'expires_at': 60, 'home_server': 'dhcp-A', 'ip': '10.0.0.2', 'issued_at': 0, 'lease_id': 'L0002', 'released': False, 'server': 'dhcp-A', 'status': 'active', 'ttl': 60, 'version': 1}, 'ok': True}
 
 >>> dhcp-A 为 a-pc-2 申请地址  [POST /api/lease/request] {'server': 'dhcp-A', 'client': 'a-pc-2'}
-    HTTP 200 -> {'lease': {'client': 'a-pc-2', 'expires_at': 60, 'home_server': 'dhcp-A', 'ip': '10.0.0.3', 'issued_at': 0, 'lease_id': 'L0003', 'server': 'dhcp-A', 'status': 'active', 'ttl': 60, 'version': 1}, 'ok': True}
+    HTTP 200 -> {'lease': {'client': 'a-pc-2', 'expires_at': 60, 'home_server': 'dhcp-A', 'ip': '10.0.0.3', 'issued_at': 0, 'lease_id': 'L0003', 'released': False, 'server': 'dhcp-A', 'status': 'active', 'ttl': 60, 'version': 1}, 'ok': True}
 
 >>> dhcp-A 为 a-pc-3 申请地址  [POST /api/lease/request] {'server': 'dhcp-A', 'client': 'a-pc-3'}
-    HTTP 200 -> {'lease': {'client': 'a-pc-3', 'expires_at': 60, 'home_server': 'dhcp-A', 'ip': '10.0.0.4', 'issued_at': 0, 'lease_id': 'L0004', 'server': 'dhcp-A', 'status': 'active', 'ttl': 60, 'version': 1}, 'ok': True}
+    HTTP 200 -> {'lease': {'client': 'a-pc-3', 'expires_at': 60, 'home_server': 'dhcp-A', 'ip': '10.0.0.4', 'issued_at': 0, 'lease_id': 'L0004', 'released': False, 'server': 'dhcp-A', 'status': 'active', 'ttl': 60, 'version': 1}, 'ok': True}
 
 >>> dhcp-A 为 a-pc-4 申请地址  [POST /api/lease/request] {'server': 'dhcp-A', 'client': 'a-pc-4'}
-    HTTP 200 -> {'lease': {'client': 'a-pc-4', 'expires_at': 60, 'home_server': 'dhcp-B', 'ip': '10.0.0.5', 'issued_at': 0, 'lease_id': 'L0005', 'server': 'dhcp-A', 'status': 'active', 'ttl': 60, 'version': 1}, 'ok': True}
+    HTTP 200 -> {'lease': {'client': 'a-pc-4', 'expires_at': 60, 'home_server': 'dhcp-B', 'ip': '10.0.0.5', 'issued_at': 0, 'lease_id': 'L0005', 'released': False, 'server': 'dhcp-A', 'status': 'active', 'ttl': 60, 'version': 1}, 'ok': True}
 
 借用后 dhcp-A 可发： []
 借用后 dhcp-B 可发： ['10.0.0.6', '10.0.0.7', '10.0.0.8'] （被借走的地址已从对端摘走）
@@ -31,10 +31,10 @@ dhcp-B 可发： ['10.0.0.5', '10.0.0.6', '10.0.0.7', '10.0.0.8']
     HTTP 409 -> {'detail': 'dhcp-A 手上可用地址已用完，且同步已断开，无法从对端借用地址', 'ok': False, 'reason': '本地地址耗尽'}
 
 >>> 断联期间 dhcp-B 独立为 b-pc-1 发放  [POST /api/lease/request] {'server': 'dhcp-B', 'client': 'b-pc-1'}
-    HTTP 200 -> {'lease': {'client': 'b-pc-1', 'expires_at': 60, 'home_server': 'dhcp-B', 'ip': '10.0.0.6', 'issued_at': 0, 'lease_id': 'L0006', 'server': 'dhcp-B', 'status': 'active', 'ttl': 60, 'version': 1}, 'ok': True}
+    HTTP 200 -> {'lease': {'client': 'b-pc-1', 'expires_at': 60, 'home_server': 'dhcp-B', 'ip': '10.0.0.6', 'issued_at': 0, 'lease_id': 'L0006', 'released': False, 'server': 'dhcp-B', 'status': 'active', 'ttl': 60, 'version': 1}, 'ok': True}
 
 >>> 断联期间 dhcp-B 独立为 b-pc-2 发放  [POST /api/lease/request] {'server': 'dhcp-B', 'client': 'b-pc-2'}
-    HTTP 200 -> {'lease': {'client': 'b-pc-2', 'expires_at': 60, 'home_server': 'dhcp-B', 'ip': '10.0.0.7', 'issued_at': 0, 'lease_id': 'L0007', 'server': 'dhcp-B', 'status': 'active', 'ttl': 60, 'version': 1}, 'ok': True}
+    HTTP 200 -> {'lease': {'client': 'b-pc-2', 'expires_at': 60, 'home_server': 'dhcp-B', 'ip': '10.0.0.7', 'issued_at': 0, 'lease_id': 'L0007', 'released': False, 'server': 'dhcp-B', 'status': 'active', 'ttl': 60, 'version': 1}, 'ok': True}
 
 断联期间 dhcp-A 视角是否看得到对端新租约： {'L0006': False, 'L0007': False} （预期全为 False）
 
@@ -49,7 +49,7 @@ dhcp-B 可发： ['10.0.0.5', '10.0.0.6', '10.0.0.7', '10.0.0.8']
     L0007 active 剩余 30 秒
 
 >>> 恢复后凭 L0006 正常续租  [POST /api/lease/renew] {'server': 'dhcp-A', 'lease_id': 'L0006'}
-    HTTP 200 -> {'lease': {'client': 'b-pc-1', 'expires_at': 90, 'home_server': 'dhcp-B', 'ip': '10.0.0.6', 'issued_at': 0, 'lease_id': 'L0006', 'server': 'dhcp-B', 'status': 'active', 'ttl': 60, 'version': 2}, 'ok': True}
+    HTTP 200 -> {'lease': {'client': 'b-pc-1', 'expires_at': 90, 'home_server': 'dhcp-B', 'ip': '10.0.0.6', 'issued_at': 0, 'lease_id': 'L0006', 'released': False, 'server': 'dhcp-B', 'status': 'active', 'ttl': 60, 'version': 2}, 'ok': True}
 
 >>> 再推进 31 秒（第一批租约到期，地址回收）  [POST /api/clock] {'seconds': 31}
     HTTP 200 -> {'now': 61, 'ok': True}
@@ -58,7 +58,7 @@ dhcp-B 可发： ['10.0.0.5', '10.0.0.6', '10.0.0.7', '10.0.0.8']
     HTTP 409 -> {'detail': '租约 L0001 已过期（到期时刻 t=60，当前 t=61），过期租约号不能续租，请重新申请地址', 'ok': False, 'reason': '租约已过期'}
 
 >>> 新机器 new-pc 申请地址（拿到回收地址）  [POST /api/lease/request] {'server': 'dhcp-A', 'client': 'new-pc'}
-    HTTP 200 -> {'lease': {'client': 'new-pc', 'expires_at': 121, 'home_server': 'dhcp-A', 'ip': '10.0.0.1', 'issued_at': 61, 'lease_id': 'L0008', 'server': 'dhcp-A', 'status': 'active', 'ttl': 60, 'version': 1}, 'ok': True}
+    HTTP 200 -> {'lease': {'client': 'new-pc', 'expires_at': 121, 'home_server': 'dhcp-A', 'ip': '10.0.0.1', 'issued_at': 61, 'lease_id': 'L0008', 'released': False, 'server': 'dhcp-A', 'status': 'active', 'ttl': 60, 'version': 1}, 'ok': True}
 
 10.0.0.1 已再次发放，新租约号 L0008；旧租约 L0001 仍保留为过期记录
 
@@ -69,7 +69,7 @@ dhcp-B 可发： ['10.0.0.5', '10.0.0.6', '10.0.0.7', '10.0.0.8']
     HTTP 200 -> {'now': 71, 'ok': True}
 
 >>> 凭新租约号 L0008 续租（预期成功）  [POST /api/lease/renew] {'server': 'dhcp-A', 'lease_id': 'L0008'}
-    HTTP 200 -> {'lease': {'client': 'new-pc', 'expires_at': 131, 'home_server': 'dhcp-A', 'ip': '10.0.0.1', 'issued_at': 61, 'lease_id': 'L0008', 'server': 'dhcp-A', 'status': 'active', 'ttl': 60, 'version': 2}, 'ok': True}
+    HTTP 200 -> {'lease': {'client': 'new-pc', 'expires_at': 131, 'home_server': 'dhcp-A', 'ip': '10.0.0.1', 'issued_at': 61, 'lease_id': 'L0008', 'released': False, 'server': 'dhcp-A', 'status': 'active', 'ttl': 60, 'version': 2}, 'ok': True}
 
 ===== 最终状态 t=71，同步=True =====
 dhcp-A 可发地址 ['10.0.0.2', '10.0.0.3', '10.0.0.4']，有效租约 2 份
@@ -77,14 +77,14 @@ dhcp-B 可发地址 ['10.0.0.8', '10.0.0.5', '10.0.0.7']，有效租约 2 份
 
 最近事件日志：
   t=71 [info] 租约 L0008（new-pc / 10.0.0.1）续租成功，到期时刻 t=121 → t=131
-  t=71 [info] 虚拟时钟推进 10 秒 → t=71；当前有效租约 2 份，累计过期 6 份，过期地址已回收到归属服务
+  t=71 [info] 虚拟时钟推进 10 秒 → t=71；当前有效租约 2 份，累计过期 6 份
   t=61 [error] 续租拒绝：原地址 10.0.0.1 已再次发放给租约 L0008（机器 new-pc），租约 L0001 不能续租
   t=61 [sync] 租约 L0008 已同步至 dhcp-B
   t=61 [info] dhcp-A 发放地址 10.0.0.1，租约 L0008（new-pc），60 秒后到期
   t=61 [error] 续租拒绝：租约 L0001 已过期（到期时刻 t=60，当前 t=61），过期租约号不能续租，请重新申请地址
-  t=61 [info] 虚拟时钟推进 31 秒 → t=61；当前有效租约 1 份，累计过期 6 份，过期地址已回收到归属服务
-  t=30 [info] 租约 L0006（b-pc-1 / 10.0.0.6）续租成功，到期时刻 t=60 → t=90
-  t=30 [sync] 同步恢复：合并双方断联期间的租约，合并后各持有 7 份租约副本
-  t=30 [info] 虚拟时钟推进 30 秒 → t=30；当前有效租约 7 份，累计过期 0 份，过期地址已回收到归属服务
-  t=0 [info] dhcp-B 发放地址 10.0.0.7，租约 L0007（b-pc-2），60 秒后到期
-  t=0 [info] dhcp-B 发放地址 10.0.0.6，租约 L0006（b-pc-1），60 秒后到期
+  t=61 [info] 虚拟时钟推进 31 秒 → t=61；当前有效租约 1 份，累计过期 6 份；本次回收地址：10.0.0.1, 10.0.0.2, 10.0.0.3, 10.0.0.4, 10.0.0.5, 10.0.0.7
+  t=61 [info] 地址 10.0.0.7 的租约已结束，回收至 dhcp-B 可发列表（t=61）
+  t=61 [sync] 借用地址 10.0.0.5 的租约 L0005 已结束，归还归属方 dhcp-B 的可发列表（t=61）
+  t=61 [info] 地址 10.0.0.4 的租约已结束，回收至 dhcp-A 可发列表（t=61）
+  t=61 [info] 地址 10.0.0.3 的租约已结束，回收至 dhcp-A 可发列表（t=61）
+  t=61 [info] 地址 10.0.0.2 的租约已结束，回收至 dhcp-A 可发列表（t=61）
